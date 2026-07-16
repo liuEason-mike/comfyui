@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package parse_document;
+
+service ParseDocumentService {
+  // 文档分析：支持多文件/多图片 + 解析 + 模型流式/非流式输出
+  rpc AnalyzeDocument(AnalyzeDocumentRequest) returns (stream AnalyzeDocumentResponse) {}
+}
+
+// 请求：Go → Python
+message AnalyzeDocumentRequest {
+  // 基础请求信息
+  string request_id = 1;
+
+  // 解析文件（文件 + 图片分开，更清晰）
+  repeated string file_path = 2;      // 文档路径列表（pdf/docx）
+  repeated string images_path = 3;    // 图片后缀或相对路径列表（jpg/png 等）
+
+  // 用户输入指令
+  string user_prompt = 4;             // 文本描述/任务指令
+
+  // 模型基础参数
+  string model = 5;                   // 可选参数
+  float temperature = 6;              // 可选参数
+  float top_p = 7;                    // 可选参数
+
+  // 输出控制参数
+  bool stream = 8;                    // 可选参数：是否流式输出
+  bool enable_thinking = 9;           // 可选参数：是否开启思考过程
+}
+
+// 响应：Python → Go（流式/非流式通用）
+message AnalyzeDocumentResponse {
+  // 标识
+  string request_id = 1;
+
+  // 解析状态
+  bool parse_success = 2;             // 文件解析是否成功
+
+  // 模型输出内容
+  string content = 3;                 // 输出文本（流式片段/完整文本）
+
+  // 结束状态
+  bool finished = 4;                  // 是否全部结束
+  string finish_reason = 5;           // 结束原因：stop / length / error
+}

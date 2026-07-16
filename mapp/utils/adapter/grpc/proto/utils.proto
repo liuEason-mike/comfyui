@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package utils;
+
+// 定义服务
+service UtilsService {
+  rpc TranslateEnglishToChinese (TranslateEnglishToChineseRequest) returns (TranslateEnglishToChineseResponse);
+  rpc TranslateWavToChinese (TranslateWavToChineseRequest) returns (TranslateWavToChineseResponse);
+}
+
+// 请求消息 - 中文翻译英文
+message TranslateEnglishToChineseRequest {
+  string chinese = 1;         // 中文
+}
+
+// 响应消息 - 中文翻译英文
+message TranslateEnglishToChineseResponse {
+   string english = 1;      // 英文
+}
+
+// 请求消息 - WAV 文件路径
+message TranslateWavToChineseRequest {
+  string wav_path = 1;
+}
+
+// 响应消息 - WAV识别后的中文文本
+message TranslateWavToChineseResponse {
+  string text = 1;
+}

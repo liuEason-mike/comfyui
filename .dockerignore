@@ -1,0 +1,9 @@
+comfyui.log
+comfyui.prev2.log
+comfyui.prev.log
+*.log
+docs/*
+.git
+.idea
+spike/*
+test/*

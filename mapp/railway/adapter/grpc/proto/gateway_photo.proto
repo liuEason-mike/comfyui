@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package railway;
+
+// 定义服务
+service GatewayPhotoService {
+  rpc GeneratePhoto (GenerateGatewayPhotoRequest) returns (GenerateGatewayPhotoResponse);
+}
+
+// 请求消息
+message GenerateGatewayPhotoRequest {
+  string description = 1;         // 文本描述
+  string save_path = 2;    // 保存路径
+  string source_avatar_path = 3;  //  来源头像图片路径
+  string background_image_path = 4; // 背景图片地址
+}
+
+// 响应消息
+message GenerateGatewayPhotoResponse {
+   int32 task_id = 1;       // 任务 ID
+   string message = 2;      // 文件名 (即最新图片的名称)
+}

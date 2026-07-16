@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package document;
+
+service DocumentService {
+  rpc Parse (DocumentRequest) returns (stream DocumentChunk) {}
+}
+
+// 请求参数
+message DocumentRequest {
+  string file_path = 1;          // 文件路径
+  ChunkRange chunk_range = 2;    // 分块范围
+  float overlap_percentage = 3;  // 重叠比例
+}
+
+// 分块范围定义
+message ChunkRange {
+  int32 min_size = 1;  // 最小块大小（默认800）
+  int32 max_size = 2;  // 最大块大小（默认3000）
+}
+
+// 返回的块数据
+message DocumentChunk {
+  oneof content {
+    ChunkData data = 1;  // 正常数据
+    string error = 2;    // 错误信息
+  }
+}
+
+// 主数据内容
+message ChunkData {
+  string text = 1;            // 当前块文本内容
+  string overlap = 2;         // 与前一个块的重叠内容
+  ChunkMetadata metadata = 3; // 元数据
+}
+
+// 元数据定义
+message ChunkMetadata {
+  string chunk_id = 1;  // 块唯一ID
+  int32 length = 2;     // 文本长度
+  string source = 3;    // 来源文件名
+}

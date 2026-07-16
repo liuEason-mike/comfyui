@@ -1,0 +1,1999 @@
+{
+  "id": "2c998290-8663-4eda-9197-7328fc964c9d",
+  "revision": 0,
+  "last_node_id": 53,
+  "last_link_id": 53,
+  "nodes": [
+    {
+      "id": 19,
+      "type": "PreviewAny",
+      "pos": [
+        4214.7958984375,
+        515.7649536132812
+      ],
+      "size": [
+        331.8876037597656,
+        88
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 26
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAny",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "WanVideoTorchCompileSettings",
+      "pos": [
+        1689.7344970703125,
+        -1390.056396484375
+      ],
+      "size": [
+        333.9376220703125,
+        202
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "torch编译参数",
+          "name": "torch_compile_args",
+          "type": "WANCOMPILEARGS",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoTorchCompileSettings",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "f3614e6720744247f3211d60f7b9333f43572384"
+      },
+      "widgets_values": [
+        "inductor",
+        false,
+        "default",
+        false,
+        64,
+        true,
+        128
+      ]
+    },
+    {
+      "id": 22,
+      "type": "WanVideoBlockSwap",
+      "pos": [
+        1702.8306884765625,
+        -1131.1514892578125
+      ],
+      "size": [
+        281.404296875,
+        202
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "块交换参数",
+          "name": "block_swap_args",
+          "type": "BLOCKSWAPARGS",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoBlockSwap",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "058286fc0f3b0651a2f6b68309df3f06e8332cc0"
+      },
+      "widgets_values": [
+        30,
+        false,
+        false,
+        true,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SetNode",
+      "pos": [
+        2781.792236328125,
+        -1305.851806640625
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "WANVIDEOMODEL",
+          "type": "WANVIDEOMODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "label": "输出",
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_model",
+      "properties": {
+        "previousName": ""
+      },
+      "widgets_values": [
+        "model"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "GetNode",
+      "pos": [
+        4331.48193359375,
+        -347.1238708496094
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVIDEOMODEL",
+          "type": "WANVIDEOMODEL",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "Get_model",
+      "properties": {},
+      "widgets_values": [
+        "model"
+      ]
+    },
+    {
+      "id": 18,
+      "type": "GetNode",
+      "pos": [
+        4294.7783203125,
+        -130.05482482910156
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Get_vae",
+      "properties": {},
+      "widgets_values": [
+        "vae"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "WanVideoImageToVideoMultiTalk",
+      "pos": [
+        4142.1357421875,
+        1.1422139406204224
+      ],
+      "size": [
+        339.6920471191406,
+        290
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "WANVAE",
+          "link": 21
+        },
+        {
+          "label": "起始图像",
+          "name": "start_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "label": "剪辑嵌入",
+          "name": "clip_embeds",
+          "shape": 7,
+          "type": "WANVIDIMAGE_CLIPEMBEDS",
+          "link": 23
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 24
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像嵌入",
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_EMBEDS",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "output_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoImageToVideoMultiTalk",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "49430f900bf812a1e281560bafafd04c43dfdf13"
+      },
+      "widgets_values": [
+        832,
+        480,
+        81,
+        9,
+        false,
+        "disabled",
+        false
+      ]
+    },
+    {
+      "id": 14,
+      "type": "WanVideoClipVisionEncode",
+      "pos": [
+        3750.380126953125,
+        -108.96734619140625
+      ],
+      "size": [
+        336.4461669921875,
+        408.3397521972656
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "视觉编码器",
+          "name": "clip_vision",
+          "type": "CLIP_VISION",
+          "link": 19
+        },
+        {
+          "label": "图像1",
+          "name": "image_1",
+          "type": "IMAGE",
+          "link": 20
+        },
+        {
+          "label": "图像2",
+          "name": "image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "负面图像",
+          "name": "negative_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像嵌入",
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_CLIPEMBEDS",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoClipVisionEncode",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "ff779c91714d8ee3484cd4119b082c72a1734b72"
+      },
+      "widgets_values": [
+        1,
+        1,
+        "center",
+        "average",
+        true,
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        3393.47802734375,
+        -140.92190551757812
+      ],
+      "size": [
+        307.1993408203125,
+        420.8536682128906
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        },
+        {
+          "label": "宽度",
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "label": "高度",
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2",
+        "cnr_id": "comfyui-kjnodes",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ver": "f7eb33abc80a2aded1b46dff0dd14d07856a7d50"
+      },
+      "widgets_values": [
+        640,
+        1080,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        16,
+        "cpu",
+        "<tr><td>Output: </td><td><b>1</b> x <b>640</b> x <b>1072 | 7.85MB</b></td></tr>"
+      ]
+    },
+    {
+      "id": 33,
+      "type": "MultiTalkWav2VecEmbeds",
+      "pos": [
+        4138.87646484375,
+        367.25299072265625
+      ],
+      "size": [
+        319.8370056152344,
+        304.57122802734375
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Wav2Vec模型",
+          "name": "wav2vec_model",
+          "type": "WAV2VECMODEL",
+          "link": 34
+        },
+        {
+          "label": "音频1",
+          "name": "audio_1",
+          "type": "AUDIO",
+          "link": 42
+        },
+        {
+          "label": "音频2",
+          "name": "audio_2",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "音频3",
+          "name": "audio_3",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "音频4",
+          "name": "audio_4",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "参考目标蒙版",
+          "name": "ref_target_masks",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "MultiTalk嵌入",
+          "name": "multitalk_embeds",
+          "type": "MULTITALK_EMBEDS",
+          "links": [
+            17
+          ]
+        },
+        {
+          "label": "音频",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "name": "num_frames",
+          "type": "INT",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MultiTalkWav2VecEmbeds",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "3d7801cee4c8e3106078dd9b9f146caee95069ba"
+      },
+      "widgets_values": [
+        true,
+        1000,
+        25,
+        1,
+        1,
+        "para"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "GetNode",
+      "pos": [
+        5040.64111328125,
+        -359.70263671875
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "title": "Get_vae",
+      "properties": {},
+      "widgets_values": [
+        "vae"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SetNode",
+      "pos": [
+        3545.8759765625,
+        -1297.034912109375
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "WANVAE",
+          "type": "WANVAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "label": "输出",
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_vae",
+      "properties": {
+        "previousName": ""
+      },
+      "widgets_values": [
+        "vae"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "WanVideoLoraSelect",
+      "pos": [
+        1685.235107421875,
+        -860.2651977539062
+      ],
+      "size": [
+        279.5547180175781,
+        201.2892608642578
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "上一个Lora",
+          "name": "prev_lora",
+          "shape": 7,
+          "type": "WANVIDLORA",
+          "link": null
+        },
+        {
+          "label": "块",
+          "name": "blocks",
+          "shape": 7,
+          "type": "SELECTEDBLOCKS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Lora",
+          "name": "lora",
+          "type": "WANVIDLORA",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoLoraSelect",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "058286fc0f3b0651a2f6b68309df3f06e8332cc0"
+      },
+      "widgets_values": [
+        "Wan21_T2V_14B_lightx2v_cfg_step_distill_lora_rank32.safetensors",
+        1,
+        false,
+        false,
+        "<details><summary><b>Metadata</b></summary><table border='0' cellpadding='3'><tr><td colspan='2'><b>Metadata</b></td></tr><tr><td>No metadata found</td></tr></table></details>"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "CLIPVisionLoader",
+      "pos": [
+        3397.11474609375,
+        -308.316162109375
+      ],
+      "size": [
+        323.6155700683594,
+        91.76383209228516
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP_VISION",
+          "type": "CLIP_VISION",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPVisionLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50"
+      },
+      "widgets_values": [
+        "clip_vision_h.safetensors"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "WanVideoVAELoader",
+      "pos": [
+        3157.0576171875,
+        -1323.03564453125
+      ],
+      "size": [
+        313.0704650878906,
+        82
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "compile_args",
+          "shape": 7,
+          "type": "WANCOMPILEARGS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "WANVAE",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoVAELoader",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "c3ee35f3ece76e38099dc516182d69b406e16772"
+      },
+      "widgets_values": [
+        "Wan2_1_VAE_bf16.safetensors",
+        "bf16"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "GetImageSizeAndCount",
+      "pos": [
+        3858.03125,
+        -309.1029357910156
+      ],
+      "size": [
+        326.17510986328125,
+        102.98291015625
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            20,
+            22
+          ]
+        },
+        {
+          "label": "640 width",
+          "name": "width",
+          "type": "INT",
+          "links": [
+            24
+          ]
+        },
+        {
+          "label": "1072 height",
+          "name": "height",
+          "type": "INT",
+          "links": [
+            25
+          ]
+        },
+        {
+          "label": "1 count",
+          "name": "count",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetImageSizeAndCount",
+        "cnr_id": "comfyui-kjnodes",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ver": "6dfd2c2420260dbb321a3412b9f1dff439a0f2e3"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 42,
+      "type": "AudioSeparation",
+      "pos": [
+        3666.23046875,
+        584.582275390625
+      ],
+      "size": [
+        270,
+        166
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "音频",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "label": "低音",
+          "name": "Bass",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "label": "鼓",
+          "name": "Drums",
+          "type": "AUDIO",
+          "links": null
+        },
+        {
+          "label": "其他",
+          "name": "Other",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "label": "人声",
+          "name": "Vocals",
+          "type": "AUDIO",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioSeparation",
+        "cnr_id": "audio-separation-nodes-comfyui",
+        "ver": "1.4.0"
+      },
+      "widgets_values": [
+        "linear",
+        10,
+        0.1
+      ]
+    },
+    {
+      "id": 20,
+      "type": "SetNode",
+      "pos": [
+        3982.3623046875,
+        691.6464233398438
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "Set_actual_audio_frames",
+      "properties": {
+        "previousName": ""
+      },
+      "widgets_values": [
+        "actual_audio_frames"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 26,
+      "type": "DownloadAndLoadWav2VecModel",
+      "pos": [
+        3642.395263671875,
+        372.2586669921875
+      ],
+      "size": [
+        330.96728515625,
+        106
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "label": "Wav2Vec模型",
+          "name": "wav2vec_model",
+          "type": "WAV2VECMODEL",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DownloadAndLoadWav2VecModel",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "058286fc0f3b0651a2f6b68309df3f06e8332cc0"
+      },
+      "widgets_values": [
+        "TencentGameMate/chinese-wav2vec2-base",
+        "fp16",
+        "main_device"
+      ]
+    },
+    {
+      "id": 40,
+      "type": "LoadAudio",
+      "pos": [
+        2162.097412109375,
+        583.7623901367188
+      ],
+      "size": [
+        394.08685302734375,
+        265.0503234863281
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            48,
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.51"
+      },
+      "widgets_values": [
+        "5a159c9ff9f2456eb47f7fd7a1eb6558.wav",
+        null,
+        null
+      ]
+    },
+    {
+      "id": 49,
+      "type": "easy imageRemBg",
+      "pos": [
+        5349.08740234375,
+        -621.8541870117188
+      ],
+      "size": [
+        270,
+        126
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            51
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy imageRemBg"
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        "Hide",
+        "ComfyUI",
+        false,
+        "none",
+        false
+      ]
+    },
+    {
+      "id": 39,
+      "type": "LoadImage",
+      "pos": [
+        2052.38623046875,
+        -383.1103820800781
+      ],
+      "size": [
+        611.0097045898438,
+        809.2518920898438
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.3.50"
+      },
+      "widgets_values": [
+        "female_60 years old_00010_.png",
+        "image"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "WanVideoDecode",
+      "pos": [
+        5040.931640625,
+        -145.21534729003906
+      ],
+      "size": [
+        307.2840881347656,
+        278.7598876953125
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "VAE",
+          "name": "vae",
+          "type": "WANVAE",
+          "link": 12
+        },
+        {
+          "label": "采样输入",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoDecode",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "ver": "bd5f76a3c8c2f19cfc4d63b327098007c5d5b6d0"
+      },
+      "widgets_values": [
+        false,
+        272,
+        272,
+        144,
+        128,
+        "default"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "WanVideoModelLoader",
+      "pos": [
+        2378.051025390625,
+        -1464.2647705078125
+      ],
+      "size": [
+        309.6351318359375,
+        355.3848571777344
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "编译参数",
+          "name": "compile_args",
+          "shape": 7,
+          "type": "WANCOMPILEARGS",
+          "link": 6
+        },
+        {
+          "label": "块交换参数",
+          "name": "block_swap_args",
+          "shape": 7,
+          "type": "BLOCKSWAPARGS",
+          "link": 7
+        },
+        {
+          "label": "Lora",
+          "name": "lora",
+          "shape": 7,
+          "type": "WANVIDLORA",
+          "link": 8
+        },
+        {
+          "label": "显存管理参数",
+          "name": "vram_management_args",
+          "shape": 7,
+          "type": "VRAM_MANAGEMENTARGS",
+          "link": null
+        },
+        {
+          "label": "VACE模型",
+          "name": "vace_model",
+          "shape": 7,
+          "type": "VACEPATH",
+          "link": null
+        },
+        {
+          "label": "FantasyTalking模型",
+          "name": "fantasytalking_model",
+          "shape": 7,
+          "type": "FANTASYTALKINGMODEL",
+          "link": null
+        },
+        {
+          "label": "MultiTalk模型",
+          "name": "multitalk_model",
+          "shape": 7,
+          "type": "MULTITALKMODEL",
+          "link": 9
+        },
+        {
+          "name": "extra_model",
+          "shape": 7,
+          "type": "VACEPATH",
+          "link": null
+        },
+        {
+          "name": "fantasyportrait_model",
+          "shape": 7,
+          "type": "FANTASYPORTRAITMODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoModelLoader",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "058286fc0f3b0651a2f6b68309df3f06e8332cc0"
+      },
+      "widgets_values": [
+        "Wan2_1-I2V-14B-720P_fp8_e4m3fn.safetensors",
+        "fp16_fast",
+        "disabled",
+        "offload_device",
+        "sdpa"
+      ]
+    },
+    {
+      "id": 27,
+      "type": "MultiTalkModelLoader",
+      "pos": [
+        2312.899658203125,
+        -966.5160522460938
+      ],
+      "size": [
+        615.7029418945312,
+        296.3318176269531
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MULTITALKMODEL",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MultiTalkModelLoader",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "058286fc0f3b0651a2f6b68309df3f06e8332cc0"
+      },
+      "widgets_values": [
+        "Wan2_1-InfiniTetalk-Single_fp16.safetensors",
+        "fp16"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "WanVideoSampler",
+      "pos": [
+        4604.1845703125,
+        -284.4330139160156
+      ],
+      "size": [
+        363.5742492675781,
+        948.9957275390625
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "WANVIDEOMODEL",
+          "link": 14
+        },
+        {
+          "label": "图像嵌入",
+          "name": "image_embeds",
+          "type": "WANVIDIMAGE_EMBEDS",
+          "link": 15
+        },
+        {
+          "label": "文本嵌入",
+          "name": "text_embeds",
+          "shape": 7,
+          "type": "WANVIDEOTEXTEMBEDS",
+          "link": 16
+        },
+        {
+          "label": "采样输入",
+          "name": "samples",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "label": "FETA参数",
+          "name": "feta_args",
+          "shape": 7,
+          "type": "FETAARGS",
+          "link": null
+        },
+        {
+          "label": "上下文选项",
+          "name": "context_options",
+          "shape": 7,
+          "type": "WANVIDCONTEXT",
+          "link": null
+        },
+        {
+          "label": "缓存参数",
+          "name": "cache_args",
+          "shape": 7,
+          "type": "CACHEARGS",
+          "link": null
+        },
+        {
+          "label": "FlowEdit参数",
+          "name": "flowedit_args",
+          "shape": 7,
+          "type": "FLOWEDITARGS",
+          "link": null
+        },
+        {
+          "label": "SLG参数",
+          "name": "slg_args",
+          "shape": 7,
+          "type": "SLGARGS",
+          "link": null
+        },
+        {
+          "label": "循环参数",
+          "name": "loop_args",
+          "shape": 7,
+          "type": "LOOPARGS",
+          "link": null
+        },
+        {
+          "label": "实验参数",
+          "name": "experimental_args",
+          "shape": 7,
+          "type": "EXPERIMENTALARGS",
+          "link": null
+        },
+        {
+          "label": "Sigmas",
+          "name": "sigmas",
+          "shape": 7,
+          "type": "SIGMAS",
+          "link": null
+        },
+        {
+          "label": "Unianimate姿态",
+          "name": "unianimate_poses",
+          "shape": 7,
+          "type": "UNIANIMATE_POSE",
+          "link": null
+        },
+        {
+          "label": "FantasyTalking嵌入",
+          "name": "fantasytalking_embeds",
+          "shape": 7,
+          "type": "FANTASYTALKING_EMBEDS",
+          "link": null
+        },
+        {
+          "label": "Uni3C嵌入",
+          "name": "uni3c_embeds",
+          "shape": 7,
+          "type": "UNI3C_EMBEDS",
+          "link": null
+        },
+        {
+          "name": "multitalk_embeds",
+          "shape": 7,
+          "type": "MULTITALK_EMBEDS",
+          "link": 17
+        },
+        {
+          "name": "infinitetalk_embeds",
+          "shape": 7,
+          "type": "MULTITALK_EMBEDS",
+          "link": null
+        },
+        {
+          "name": "freeinit_args",
+          "shape": 7,
+          "type": "FREEINITARGS",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "采样输出",
+          "name": "samples",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "denoised_samples",
+          "type": "LATENT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoSampler",
+        "cnr_id": "ComfyUI-WanVideoWrapper",
+        "aux_id": "kijai/ComfyUI-WanVideoWrapper",
+        "ver": "c3ee35f3ece76e38099dc516182d69b406e16772"
+      },
+      "widgets_values": [
+        4,
+        1.0000000000000002,
+        11.000000000000002,
+        2,
+        "fixed",
+        true,
+        "dpm++_sde",
+        0,
+        1,
+        false,
+        "comfy"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "GetNode",
+      "pos": [
+        3866.454833984375,
+        -517.598876953125
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "WANVIDEOTEXTEMBEDS",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "title": "Get_text-embdes",
+      "properties": {},
+      "widgets_values": [
+        "text-embdes"
+      ]
+    },
+    {
+      "id": 51,
+      "type": "WanVideoTextEncode",
+      "pos": [
+        1661.1026611328125,
+        556.2527465820312
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "t5",
+          "type": "WANTEXTENCODER",
+          "link": null
+        },
+        {
+          "name": "model_to_offload",
+          "shape": 7,
+          "type": "WANVIDEOMODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text_embeds",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoTextEncode"
+      },
+      "widgets_values": [
+        "",
+        "",
+        true
+      ]
+    },
+    {
+      "id": 52,
+      "type": "LoadWanVideoT5TextEncoder",
+      "pos": [
+        1447.468505859375,
+        -284.5381774902344
+      ],
+      "size": [
+        316.9666748046875,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "wan_t5_model",
+          "type": "WANTEXTENCODER",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadWanVideoT5TextEncoder"
+      },
+      "widgets_values": [
+        "umt5-xxl-enc-fp8_e4m3fn.safetensors",
+        "bf16",
+        "offload_device",
+        "disabled"
+      ]
+    },
+    {
+      "id": 25,
+      "type": "SetNode",
+      "pos": [
+        1817.6190185546875,
+        -198.4295654296875
+      ],
+      "size": [
+        215.23828125,
+        58
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "WANVIDEOTEXTEMBEDS",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "link": 53
+        }
+      ],
+      "outputs": [
+        {
+          "label": "输出",
+          "name": "*",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "title": "Set_text-embdes",
+      "properties": {
+        "previousName": ""
+      },
+      "widgets_values": [
+        "text-embdes"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "WanVideoTextEncode",
+      "pos": [
+        1513.682373046875,
+        19.04604721069336
+      ],
+      "size": [
+        492.44952392578125,
+        419.87994384765625
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "t5",
+          "type": "WANTEXTENCODER",
+          "link": 52
+        },
+        {
+          "name": "model_to_offload",
+          "shape": 7,
+          "type": "WANVIDEOMODEL",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text_embeds",
+          "type": "WANVIDEOTEXTEMBEDS",
+          "links": [
+            53
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WanVideoTextEncode"
+      },
+      "widgets_values": [
+        "a virtual human giving a speech, facing front, expressive facial expression, dynamic gesture, professional attire, well-lit environment, realistic lighting, cinematic composition, inspirational atmosphere, sharp details, high quality, photorealistic, clear focus on speaker, single person, no background clutter",
+        "bright tones, overexposed, static, blurred details, subtitles, paintings, works, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards, cartoonish",
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        5527.06982421875,
+        -328.14447021484375
+      ],
+      "size": [
+        412.0846862792969,
+        1004.7418212890625
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "label": "音频",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 49
+        },
+        {
+          "label": "批次管理",
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "文件名",
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine",
+        "cnr_id": "comfyui-videohelpersuite",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ver": "0a75c7958fe320efcb052f1d9f8451fd20c730a8"
+      },
+      "widgets_values": {
+        "frame_rate": 25,
+        "loop_count": 0,
+        "filename_prefix": "WanVideo2_1_InfiniteTalk",
+        "format": "video/webm",
+        "pix_fmt": "yuva420p",
+        "crf": 20,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false,
+          "params": {
+            "filename": "WanVideo2_1_InfiniteTalk_00001-audio.webm",
+            "subfolder": "",
+            "type": "temp",
+            "format": "video/webm",
+            "frame_rate": 25,
+            "workflow": "WanVideo2_1_InfiniteTalk_00001.png",
+            "fullpath": "/data/ComfyUI/temp/WanVideo2_1_InfiniteTalk_00001-audio.webm"
+          },
+          "muted": false
+        }
+      }
+    }
+  ],
+  "links": [
+    [
+      5,
+      39,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "WANCOMPILEARGS"
+    ],
+    [
+      7,
+      22,
+      0,
+      6,
+      1,
+      "BLOCKSWAPARGS"
+    ],
+    [
+      8,
+      23,
+      0,
+      6,
+      2,
+      "WANVIDLORA"
+    ],
+    [
+      9,
+      27,
+      0,
+      6,
+      6,
+      "MULTITALKMODEL"
+    ],
+    [
+      10,
+      6,
+      0,
+      7,
+      0,
+      "*"
+    ],
+    [
+      11,
+      8,
+      0,
+      9,
+      0,
+      "*"
+    ],
+    [
+      12,
+      11,
+      0,
+      10,
+      0,
+      "WANVAE"
+    ],
+    [
+      13,
+      12,
+      0,
+      10,
+      1,
+      "LATENT"
+    ],
+    [
+      14,
+      35,
+      0,
+      12,
+      0,
+      "WANVIDEOMODEL"
+    ],
+    [
+      15,
+      16,
+      0,
+      12,
+      1,
+      "WANVIDIMAGE_EMBEDS"
+    ],
+    [
+      16,
+      17,
+      0,
+      12,
+      2,
+      "WANVIDEOTEXTEMBEDS"
+    ],
+    [
+      17,
+      33,
+      0,
+      12,
+      15,
+      "MULTITALK_EMBEDS"
+    ],
+    [
+      18,
+      4,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      15,
+      0,
+      14,
+      0,
+      "CLIP_VISION"
+    ],
+    [
+      20,
+      13,
+      0,
+      14,
+      1,
+      "IMAGE"
+    ],
+    [
+      21,
+      18,
+      0,
+      16,
+      0,
+      "WANVAE"
+    ],
+    [
+      22,
+      13,
+      0,
+      16,
+      1,
+      "IMAGE"
+    ],
+    [
+      23,
+      14,
+      0,
+      16,
+      2,
+      "WANVIDIMAGE_CLIPEMBEDS"
+    ],
+    [
+      24,
+      13,
+      1,
+      16,
+      3,
+      "INT"
+    ],
+    [
+      25,
+      13,
+      2,
+      16,
+      4,
+      "INT"
+    ],
+    [
+      26,
+      20,
+      0,
+      19,
+      0,
+      "*"
+    ],
+    [
+      27,
+      33,
+      2,
+      20,
+      0,
+      "*"
+    ],
+    [
+      34,
+      26,
+      0,
+      33,
+      0,
+      "WAV2VECMODEL"
+    ],
+    [
+      42,
+      42,
+      3,
+      33,
+      1,
+      "AUDIO"
+    ],
+    [
+      48,
+      40,
+      0,
+      42,
+      0,
+      "AUDIO"
+    ],
+    [
+      49,
+      40,
+      0,
+      3,
+      1,
+      "AUDIO"
+    ],
+    [
+      50,
+      10,
+      0,
+      49,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      49,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      52,
+      0,
+      53,
+      0,
+      "WANTEXTENCODER"
+    ],
+    [
+      53,
+      53,
+      0,
+      25,
+      0,
+      "WANVIDEOTEXTEMBEDS"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "梦开始的地方",
+      "bounding": [
+        1427.002197265625,
+        -459.9567565917969,
+        1515.779296875,
+        1503.6756591796875
+      ],
+      "color": "#8A8",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "生成区",
+      "bounding": [
+        3287.1904296875,
+        -447.0635070800781,
+        2513.793701171875,
+        1216.5982666015625
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "模型参数设置区",
+      "bounding": [
+        1411.87841796875,
+        -1496.5777587890625,
+        2404.187744140625,
+        848.7427978515625
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8004367758086744,
+      "offset": [
+        -2940.4033078073744,
+        840.4846117121565
+      ]
+    },
+    "frontendVersion": "1.25.11",
+    "ue_links": [],
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

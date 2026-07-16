@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package traffic_monitor;
+
+// 定义服务
+service TrafficMonitorPhotoService {
+  rpc GeneratePhoto (GenerateTrafficMonitorPhotoRequest) returns (GenerateTrafficMonitorPhotoResponse);
+  rpc GenerateStrategyPhoto (GenerateStrategyTrafficMonitorPhotoRequest) returns (GenerateStrategyTrafficMonitorPhotoResponse);
+}
+
+// 请求消息 - 生成交通监控图片
+message GenerateTrafficMonitorPhotoRequest {
+  string description = 1;         // 文本描述
+  int64 seed = 2;          // 随机种子
+  string save_path = 3;    // 保存路径
+  string source_avatar_path = 4;  //  来源头像图片路径
+}
+
+// 响应消息 - 生成交通监控图片
+message GenerateTrafficMonitorPhotoResponse {
+   int32 task_id = 1;       // 任务 ID
+   string message = 2;      // 文件名 (即最新图片的名称)
+}
+
+// 请求消息 - 生成特殊策略交通监控图片
+message GenerateStrategyTrafficMonitorPhotoRequest {
+  string description = 1;         // 文本描述
+  int64 seed = 2;          // 随机种子
+  string save_path = 3;    // 保存路径
+}
+
+// 响应消息 - 生成特殊策略交通监控图片
+message GenerateStrategyTrafficMonitorPhotoResponse {
+   int32 task_id = 1;       // 任务 ID
+   string message = 2;      // 文件名 (即最新图片的名称)
+}

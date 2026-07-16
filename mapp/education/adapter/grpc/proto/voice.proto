@@ -1,0 +1,20 @@
+// Voice.proto
+syntax = "proto3";
+
+service VoiceService {
+  rpc GenerateAudio(VoiceRequest) returns (VoiceResponse) {}
+}
+
+message VoiceRequest {
+  string ref_audio = 1;
+  string ref_text = 2;
+  string output_dir = 3;
+  string gen_text = 4;
+  string emo_vector = 5;
+  bool convert_to_wav = 6;
+}
+
+message VoiceResponse {
+  int32 task_id = 1;       // 任务 ID
+  string audio_path = 2;
+}

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package compare;
+
+service FaceCompareService {
+  rpc CompareFaces (CompareRequest) returns (CompareResults);
+}
+
+message CompareRequest {
+  string target_file = 1;  // 目标图片
+  string folder_path = 2;  // 需要对比的文件夹路径
+}
+
+message CompareResult {
+  int32 id = 1;
+  string file_path = 2;
+  float percentage = 3;
+}
+
+message CompareResults {
+  repeated CompareResult results = 1;
+}

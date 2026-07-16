@@ -1,0 +1,2301 @@
+{
+  "last_node_id": 63,
+  "last_link_id": 80,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        37,
+        374
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            29,
+            33
+          ],
+          "shape": 3,
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "FLUX1\\ae.safetensors"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        475,
+        519
+      ],
+      "size": [
+        315,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": null,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "JAQ\\flux-lora-000008.safetensors",
+        1
+      ]
+    },
+    {
+      "id": 27,
+      "type": "VAEDecode",
+      "pos": [
+        1290,
+        730
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 28,
+          "label": "Latent",
+          "localized_name": "样本"
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 29,
+          "label": "VAE",
+          "localized_name": "vae"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            30,
+            36
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "图像",
+          "localized_name": "图像"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [
+        36,
+        225
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "CLIP",
+          "localized_name": "CLIP"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DualCLIPLoader"
+      },
+      "widgets_values": [
+        "t5xxl-fp16.safetensors",
+        "clip_l.safetensors",
+        "flux"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "FluxGuidance",
+      "pos": [
+        471,
+        422
+      ],
+      "size": [
+        317.4000244140625,
+        58
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            6,
+            34
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxGuidance"
+      },
+      "widgets_values": [
+        3.5
+      ]
+    },
+    {
+      "id": 49,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        523,
+        343
+      ],
+      "size": [
+        317.4000244140625,
+        26
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 58,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            54,
+            55
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 21,
+      "type": "ControlNetLoader",
+      "pos": [
+        55,
+        734
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            18
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "ControlNet",
+          "localized_name": "控制网络"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader"
+      },
+      "widgets_values": [
+        "FLUX.1\\jasperai-Controlnet-Upscaler.safetensors"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "SetUnionControlNetType",
+      "pos": [
+        66,
+        849
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 18,
+          "label": "ControlNet",
+          "localized_name": "控制网络"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            19
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "ControlNet",
+          "localized_name": "控制网络"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetUnionControlNetType"
+      },
+      "widgets_values": [
+        "auto"
+      ]
+    },
+    {
+      "id": 26,
+      "type": "KSampler",
+      "pos": [
+        920,
+        730
+      ],
+      "size": [
+        329,
+        474
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 62,
+          "label": "模型",
+          "localized_name": "模型"
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 57,
+          "label": "正面条件",
+          "localized_name": "正"
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 24,
+          "label": "负面条件",
+          "localized_name": "负"
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 31,
+          "label": "Latent",
+          "localized_name": "潜空间图像"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            28
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "Latent",
+          "localized_name": "潜空间"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        881179951166935,
+        "randomize",
+        30,
+        1,
+        "euler",
+        "normal",
+        1
+      ]
+    },
+    {
+      "id": 51,
+      "type": "FluxGuidance",
+      "pos": [
+        474,
+        742
+      ],
+      "size": [
+        317.4000244140625,
+        58
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 56,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            57
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FluxGuidance"
+      },
+      "widgets_values": [
+        3.5
+      ]
+    },
+    {
+      "id": 9,
+      "type": "EmptyLatentImage",
+      "pos": [
+        38,
+        506
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 63,
+          "widget": {
+            "name": "width"
+          },
+          "label": "宽度"
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 64,
+          "widget": {
+            "name": "height"
+          },
+          "label": "高度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            8,
+            31
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "Latent",
+          "localized_name": "潜空间"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        360,
+        448,
+        1
+      ]
+    },
+    {
+      "id": 23,
+      "type": "ControlNetApplySD3",
+      "pos": [
+        68,
+        977
+      ],
+      "size": [
+        315,
+        186
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 34,
+          "label": "正面条件",
+          "localized_name": "正面"
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 55,
+          "label": "负面条件",
+          "localized_name": "负面"
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 19,
+          "label": "ControlNet",
+          "localized_name": "控制网"
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 33,
+          "label": "VAE",
+          "localized_name": "vae"
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 67,
+          "label": "图像",
+          "localized_name": "图像"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            56
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "正面条件",
+          "localized_name": "正面"
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            24
+          ],
+          "slot_index": 1,
+          "shape": 3,
+          "label": "负面条件",
+          "localized_name": "负面"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplySD3"
+      },
+      "widgets_values": [
+        0.68,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 30,
+      "type": "SaveImage",
+      "pos": [
+        1274,
+        858
+      ],
+      "size": [
+        237.07974243164062,
+        306.41912841796875
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 36,
+          "label": "图像",
+          "localized_name": "图片"
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 53,
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "label": "文件名前缀"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "person"
+      ]
+    },
+    {
+      "id": 45,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -567,
+        565
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            46
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "male"
+      ]
+    },
+    {
+      "id": 44,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -567,
+        459
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            45
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "Random gender"
+      ]
+    },
+    {
+      "id": 57,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -569,
+        670
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            68
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "female"
+      ]
+    },
+    {
+      "id": 53,
+      "type": "INTConstant",
+      "pos": [
+        -539,
+        113
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "links": [
+            63,
+            66
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "值",
+          "localized_name": "value"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        512
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 48,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -577,
+        1434
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            50
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "front photo,stand at attention"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -571,
+        1037
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            40
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "serious expression,Small aperture"
+      ]
+    },
+    {
+      "id": 47,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -575,
+        1302
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            49
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "Random Casual Clothing,upper body"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": [
+        -224,
+        236
+      ],
+      "size": [
+        210,
+        298
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null,
+          "label": "可选连接"
+        }
+      ],
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "",
+        "showNav": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default"
+      }
+    },
+    {
+      "id": 59,
+      "type": "SaveImage",
+      "pos": [
+        1293,
+        214
+      ],
+      "size": [
+        216.27664184570312,
+        279.8565979003906
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 73,
+          "label": "图像",
+          "localized_name": "图片"
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 72,
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "label": "文件名前缀"
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 46,
+      "type": "JoinStringMulti",
+      "pos": [
+        -237,
+        1244
+      ],
+      "size": [
+        210,
+        150
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_1",
+          "type": "STRING",
+          "link": 69,
+          "widget": {
+            "name": "string_1"
+          },
+          "label": "字符串_1"
+        },
+        {
+          "name": "string_2",
+          "type": "STRING",
+          "link": 70,
+          "widget": {
+            "name": "string_2"
+          },
+          "label": "字符串_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            53,
+            72
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinStringMulti"
+      },
+      "widgets_values": [
+        2,
+        "",
+        "",
+        "_",
+        false,
+        null
+      ]
+    },
+    {
+      "id": 10,
+      "type": "VAEDecode",
+      "pos": [
+        1292,
+        88
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 9,
+          "label": "Latent",
+          "localized_name": "样本"
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 77,
+          "label": "VAE",
+          "localized_name": "vae"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12,
+            67,
+            73
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "图像",
+          "localized_name": "图像"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 12,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        1547,
+        45
+      ],
+      "size": [
+        982.4131469726562,
+        1163.7525634765625
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 12,
+          "label": "图像_A",
+          "dir": 3
+        },
+        {
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 30,
+          "label": "图像_B",
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide"
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_segqz_00179_.png&type=temp&subfolder=&rand=0.7215381193139614"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 54,
+      "type": "INTConstant",
+      "pos": [
+        -541,
+        246
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "INT",
+          "links": [
+            64,
+            65
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "值",
+          "localized_name": "value"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "INTConstant"
+      },
+      "widgets_values": [
+        512
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 41,
+      "type": "easy textIndexSwitch",
+      "pos": [
+        -229,
+        609
+      ],
+      "size": [
+        210,
+        118
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text0",
+          "type": "STRING",
+          "link": 45,
+          "widget": {
+            "name": "text0"
+          },
+          "label": "文本0"
+        },
+        {
+          "name": "text1",
+          "type": "STRING",
+          "link": 46,
+          "widget": {
+            "name": "text1"
+          },
+          "label": "文本1"
+        },
+        {
+          "name": "text2",
+          "type": "*",
+          "link": 68
+        },
+        {
+          "name": "text3",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            47,
+            70
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "文本",
+          "localized_name": "text"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy textIndexSwitch"
+      },
+      "widgets_values": [
+        1,
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 55,
+      "type": "Note",
+      "pos": [
+        -690,
+        -12
+      ],
+      "size": [
+        621.7567749023438,
+        89.91476440429688
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Standard ID photo,HDR, UHD, 64K,Highly detailed,Professional,plain white background,Show a clear face, The lighting is soft and natural,serious expression,ugly,{normal body type|fat|thin},Chinese,{long hair|Short hair|Normal hair length},male,40, years old"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 50,
+      "type": "ModelSamplingFlux",
+      "pos": [
+        476,
+        82
+      ],
+      "size": [
+        315,
+        130
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 74,
+          "label": "模型",
+          "localized_name": "模型"
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 66,
+          "widget": {
+            "name": "width"
+          },
+          "label": "宽度"
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 65,
+          "widget": {
+            "name": "height"
+          },
+          "label": "高度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            62
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ModelSamplingFlux"
+      },
+      "widgets_values": [
+        1.15,
+        0.5,
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 52,
+      "type": "CLIPTextEncode",
+      "pos": [
+        368,
+        289
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 75,
+          "label": "CLIP",
+          "localized_name": "clip"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            58
+          ],
+          "shape": 3,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "",
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        550,
+        287
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 76,
+          "label": "CLIP",
+          "localized_name": "clip"
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 52,
+          "widget": {
+            "name": "text"
+          },
+          "label": "文本"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "条件",
+          "localized_name": "条件"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "Standard ID photo, plain white background, 30-year-old Chinese female,serious expression",
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    {
+      "id": 33,
+      "type": "JoinStringMulti",
+      "pos": [
+        -239,
+        899
+      ],
+      "size": [
+        210,
+        250
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_1",
+          "type": "STRING",
+          "link": 38,
+          "widget": {
+            "name": "string_1"
+          },
+          "label": "字符串_1"
+        },
+        {
+          "name": "string_2",
+          "type": "STRING",
+          "link": 39,
+          "widget": {
+            "name": "string_2"
+          },
+          "label": "字符串_2"
+        },
+        {
+          "name": "string_3",
+          "type": "STRING",
+          "link": 40,
+          "label": "字符串_3"
+        },
+        {
+          "name": "string_4",
+          "type": "STRING",
+          "link": 41,
+          "label": "字符串_4"
+        },
+        {
+          "name": "string_5",
+          "type": "STRING",
+          "link": 47,
+          "label": "字符串_5"
+        },
+        {
+          "name": "string_6",
+          "type": "STRING",
+          "link": 49,
+          "label": "字符串_6"
+        },
+        {
+          "name": "string_7",
+          "type": "STRING",
+          "link": 50,
+          "label": "字符串_7"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            52,
+            78
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinStringMulti"
+      },
+      "widgets_values": [
+        7,
+        "",
+        "",
+        ",",
+        false,
+        null
+      ]
+    },
+    {
+      "id": 32,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -567,
+        785
+      ],
+      "size": [
+        319.28009033203125,
+        58
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            38,
+            69
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "Hotel check-in photo,indoor,UHD, 64K,Highly detailed,Professional, The lighting is soft and natural"
+      ]
+    },
+    {
+      "id": 60,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        37,
+        -133
+      ],
+      "size": [
+        315,
+        98
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            74,
+            79
+          ],
+          "slot_index": 0,
+          "label": "模型",
+          "localized_name": "模型"
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            75,
+            76
+          ],
+          "slot_index": 1,
+          "label": "CLIP",
+          "localized_name": "CLIP"
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            77
+          ],
+          "slot_index": 2,
+          "label": "VAE",
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "flux1-dev-fp8.safetensors"
+      ]
+    },
+    {
+      "id": 63,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        467,
+        -166
+      ],
+      "size": [
+        315,
+        82
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 79,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            80
+          ],
+          "slot_index": 0,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "FLUX-dev-lora-AntiBlur.safetensors",
+        2
+      ]
+    },
+    {
+      "id": 62,
+      "type": "ShowText|pysssss",
+      "pos": [
+        158.0699005126953,
+        1320.5789794921875
+      ],
+      "size": [
+        644.0000610351562,
+        248.6666259765625
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 78,
+          "widget": {
+            "name": "text"
+          },
+          "label": "文本"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null,
+          "shape": 6,
+          "label": "字符串",
+          "localized_name": "字符串"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss"
+      },
+      "widgets_values": [
+        "",
+        "Hotel check-in photo,indoor,UHD, 64K,Highly detailed,Professional, The lighting is soft and natural,In the background is the hotel lobby. The lobby is very simple, with a small round table and a few chairs,The walls are made of cheap wooden planks,Simple geometric color matching,natural light,serious expression,Small aperture,Chinese,30 years old,ugly,male,Random Casual Clothing,upper body,front photo,stand at attention"
+      ]
+    },
+    {
+      "id": 61,
+      "type": "Note",
+      "pos": [
+        -863,
+        571
+      ],
+      "size": [
+        275.7366027832031,
+        395.5787353515625
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "In the background is the hotel lobby. The lobby is very simple, with a small round table and a few chairs,The walls are made of cheap wooden planks,Simple geometric color matching,natural light"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 34,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -564,
+        900
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            39
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "In the background is the hotel lobby. The lobby is very simple, with a small round table and a few chairs,The walls are made of cheap wooden planks,Simple geometric color matching,natural light"
+      ]
+    },
+    {
+      "id": 36,
+      "type": "Primitive string [Crystools]",
+      "pos": [
+        -572,
+        1169
+      ],
+      "size": [
+        315,
+        58
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "string",
+          "type": "STRING",
+          "links": [
+            41
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "字符串",
+          "localized_name": "string"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Primitive string [Crystools]"
+      },
+      "widgets_values": [
+        "Chinese,30 years old,ugly"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [
+        908,
+        85
+      ],
+      "size": [
+        362.54779052734375,
+        517.5267944335938
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 80,
+          "label": "模型",
+          "localized_name": "模型"
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6,
+          "label": "正面条件",
+          "localized_name": "正"
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 54,
+          "label": "负面条件",
+          "localized_name": "负"
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8,
+          "label": "Latent",
+          "localized_name": "潜空间图像"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            9
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "Latent",
+          "localized_name": "潜空间"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        1099364785370211,
+        "randomize",
+        35,
+        1,
+        "euler",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": 25,
+      "type": "UNETLoader",
+      "pos": [
+        41,
+        93
+      ],
+      "size": [
+        315,
+        82
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [],
+          "slot_index": 0,
+          "shape": 3,
+          "label": "模型",
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "flux1-dev.safetensors",
+        "default"
+      ]
+    }
+  ],
+  "links": [
+    [
+      5,
+      5,
+      0,
+      8,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      8,
+      0,
+      7,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      9,
+      0,
+      7,
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      7,
+      0,
+      10,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      10,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      21,
+      0,
+      22,
+      0,
+      "CONTROL_NET"
+    ],
+    [
+      19,
+      22,
+      0,
+      23,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      24,
+      23,
+      1,
+      26,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      28,
+      26,
+      0,
+      27,
+      0,
+      "LATENT"
+    ],
+    [
+      29,
+      4,
+      0,
+      27,
+      1,
+      "VAE"
+    ],
+    [
+      30,
+      27,
+      0,
+      12,
+      1,
+      "IMAGE"
+    ],
+    [
+      31,
+      9,
+      0,
+      26,
+      3,
+      "LATENT"
+    ],
+    [
+      33,
+      4,
+      0,
+      23,
+      3,
+      "VAE"
+    ],
+    [
+      34,
+      8,
+      0,
+      23,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      36,
+      27,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      32,
+      0,
+      33,
+      0,
+      "STRING"
+    ],
+    [
+      39,
+      34,
+      0,
+      33,
+      1,
+      "STRING"
+    ],
+    [
+      40,
+      35,
+      0,
+      33,
+      2,
+      "STRING"
+    ],
+    [
+      41,
+      36,
+      0,
+      33,
+      3,
+      "STRING"
+    ],
+    [
+      45,
+      44,
+      0,
+      41,
+      0,
+      "STRING"
+    ],
+    [
+      46,
+      45,
+      0,
+      41,
+      1,
+      "STRING"
+    ],
+    [
+      47,
+      41,
+      0,
+      33,
+      4,
+      "STRING"
+    ],
+    [
+      49,
+      47,
+      0,
+      33,
+      5,
+      "STRING"
+    ],
+    [
+      50,
+      48,
+      0,
+      33,
+      6,
+      "STRING"
+    ],
+    [
+      52,
+      33,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      53,
+      46,
+      0,
+      30,
+      1,
+      "STRING"
+    ],
+    [
+      54,
+      49,
+      0,
+      7,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      55,
+      49,
+      0,
+      23,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      56,
+      23,
+      0,
+      51,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      57,
+      51,
+      0,
+      26,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      58,
+      52,
+      0,
+      49,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      62,
+      50,
+      0,
+      26,
+      0,
+      "MODEL"
+    ],
+    [
+      63,
+      53,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      64,
+      54,
+      0,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      65,
+      54,
+      0,
+      50,
+      2,
+      "INT"
+    ],
+    [
+      66,
+      53,
+      0,
+      50,
+      1,
+      "INT"
+    ],
+    [
+      67,
+      10,
+      0,
+      23,
+      4,
+      "IMAGE"
+    ],
+    [
+      68,
+      57,
+      0,
+      41,
+      2,
+      "*"
+    ],
+    [
+      69,
+      32,
+      0,
+      46,
+      0,
+      "STRING"
+    ],
+    [
+      70,
+      41,
+      0,
+      46,
+      1,
+      "STRING"
+    ],
+    [
+      72,
+      46,
+      0,
+      59,
+      1,
+      "STRING"
+    ],
+    [
+      73,
+      10,
+      0,
+      59,
+      0,
+      "IMAGE"
+    ],
+    [
+      74,
+      60,
+      0,
+      50,
+      0,
+      "MODEL"
+    ],
+    [
+      75,
+      60,
+      1,
+      52,
+      0,
+      "CLIP"
+    ],
+    [
+      76,
+      60,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      77,
+      60,
+      2,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      78,
+      33,
+      0,
+      62,
+      0,
+      "STRING"
+    ],
+    [
+      79,
+      60,
+      0,
+      63,
+      0,
+      "MODEL"
+    ],
+    [
+      80,
+      63,
+      0,
+      7,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Base",
+      "bounding": [
+        7,
+        7,
+        1518,
+        617
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "UpScale",
+      "bounding": [
+        5,
+        643,
+        1521,
+        572
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6830134553650705,
+      "offset": [
+        953.5446876816522,
+        259.651634446701
+      ]
+    },
+    "workspace_info": {
+      "id": "9P24k0FMXcvucdQmddSE3",
+      "saveLock": false,
+      "cloudID": null,
+      "coverMediaPath": null
+    },
+    "ue_links": []
+  },
+  "version": 0.4
+}

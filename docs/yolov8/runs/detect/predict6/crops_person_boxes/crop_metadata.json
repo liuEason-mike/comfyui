@@ -1,0 +1,282 @@
+[
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_0.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      431,
+      58,
+      775,
+      282
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_1.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      239,
+      82,
+      429,
+      284
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_2.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      23,
+      94,
+      244,
+      283
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_3.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1013,
+      129,
+      1194,
+      283
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_4.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      908,
+      29,
+      1022,
+      146
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_5.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1141,
+      35,
+      1232,
+      150
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_6.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      980,
+      0,
+      1068,
+      143
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_7.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      833,
+      48,
+      907,
+      131
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_8.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1224,
+      23,
+      1282,
+      138
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_9.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      694,
+      1,
+      758,
+      111
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_10.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      293,
+      10,
+      380,
+      109
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_11.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1056,
+      61,
+      1148,
+      143
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_12.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      753,
+      105,
+      931,
+      281
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_13.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      538,
+      39,
+      632,
+      144
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_14.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      371,
+      12,
+      468,
+      154
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_15.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      110,
+      40,
+      150,
+      99
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_16.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      892,
+      43,
+      941,
+      118
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_17.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      527,
+      6,
+      576,
+      97
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_18.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      436,
+      18,
+      505,
+      119
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_19.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1082,
+      21,
+      1128,
+      70
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_20.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      607,
+      19,
+      657,
+      104
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_21.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      195,
+      6,
+      286,
+      123
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_22.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      798,
+      12,
+      832,
+      74
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_23.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      742,
+      36,
+      824,
+      140
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_24.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      653,
+      31,
+      700,
+      70
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_25.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      813,
+      5,
+      880,
+      108
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_26.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      1257,
+      23,
+      1319,
+      281
+    ]
+  },
+  {
+    "crop_path": "/data/ComfyUI/marmot/docs/yolov8/runs/detect/predict6/crops_person_boxes/test00_27.jpg",
+    "original_img_path": "/data/ComfyUI/marmot/docs/yolov8/test/test00.jpg",
+    "bbox": [
+      143,
+      64,
+      200,
+      165
+    ]
+  }
+]

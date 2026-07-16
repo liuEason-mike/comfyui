@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package video;
+
+// 定义服务
+service VideoService {
+  rpc GenerateVideo (GenerateVideoRequest) returns (GenerateVideoResponse);
+  rpc CombineManyAndConcat (CombineManyAndConcatRequest) returns (CombineManyAndConcatResponse);
+}
+
+// 请求消息
+message GenerateVideoRequest {
+  string photo_path = 1;         // 照片路径
+  string voice_path = 2;          // 音频路径
+  string save_path = 3;    // 保存路径
+}
+
+// 响应消息
+message GenerateVideoResponse {
+   int32 task_id = 1;       // 任务 ID
+   string message = 2;      // 文件名 (即最新视频的名称)
+}
+
+// 合成输入项，包含单组背景图片与前景视频路径
+message InputItem {
+  string photo = 1;              // 背景图片路径（slide_png）
+  string video = 2;              // 前景视频路径（foreground_webm）
+}
+
+// 合成并拼接视频的请求参数
+message CombineManyAndConcatRequest {
+  repeated InputItem inputs = 1; // 输入文件列表，每个元素包含一组背景图片和前景视频路径（foreground_webm）
+  string output_final_path = 2;   // 最终输出视频路径
+  int32 overlay_position = 3;     // 叠加位置（0..5）
+  int32 foreground_width = 4;     // 前景视频宽度
+  int32 foreground_height = 5;    // 前景视频高度
+  int32 overlay_margin_x = 6;     // 叠加 X 方向边距
+  int32 overlay_margin_y = 7;     // 叠加 Y 方向边距
+  bool preserve_alpha = 8;        // 是否保留透明通道
+  bool background_even_dims = 9;  // 背景尺寸是否要求偶数
+  string video_codec = 10;        // 视频编码格式
+  int32 video_crf_combine = 11;   // 合成阶段 CRF 参数
+  int32 video_crf_concat = 12;    // 拼接阶段 CRF 参数
+  string video_preset = 13;       // 编码预设
+  string pix_fmt = 14;            // 像素格式
+  string audio_codec = 15;        // 音频编码格式
+  string audio_bitrate = 16;      // 音频码率
+  bool faststart = 17;            // 是否启用 faststart
+  bool overwrite = 18;            // 是否覆盖已存在文件
+  int32 target_width = 19;        // 目标视频宽度
+  int32 target_height = 20;       // 目标视频高度
+  bool normalize_sar = 21;        // 是否标准化采样宽高比
+}
+
+// 批量合成并拼接视频的响应参数
+message CombineManyAndConcatResponse {
+  bool ok = 1;                    // 操作是否成功
+  string message = 2;             // 返回信息（如错误或成功提示）
+  string final_path = 3;          // 最终生成的视频文件路径
+}

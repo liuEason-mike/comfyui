@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package vehicle;
+
+// 定义服务
+service VehicleService {
+  rpc GenerateVehicle (GenerateVehicleRequest) returns (GenerateVehicleResponse);
+}
+
+// 请求消息
+message GenerateVehicleRequest {
+  string text = 1;         // 文本描述
+  int64 seed = 2;          // 随机种子
+  string save_path = 3;    // 保存路径
+}
+
+// 响应消息
+message GenerateVehicleResponse {
+    int32 task_id = 1;       // 任务 ID
+    string message = 2;      // 文件名 (即最新图片的名称)
+}

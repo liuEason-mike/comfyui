@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package vector;
+
+// 插入文本请求
+message InsertRequest {
+  repeated string texts = 1;       // 多条文本
+  int64 document_id = 2;           // 所属文档 ID
+}
+
+// 插入文本响应
+message InsertResponse {
+  repeated int64 ids = 1;          // 插入后生成的主键 ID
+  string message = 2;
+}
+
+// 相似文本查询请求
+message SearchRequest {
+  string query = 1;                // 查询文本
+  int64 document_id = 2;           // 限定文档ID，可选（0 表示不限制）
+  int32 top_k = 3;                 // 返回条数
+  float similarity_threshold = 4;  // 相似度阈值（默认 0.6）
+}
+
+// 查询结果项
+message SearchResult {
+  string text = 1;
+  int64 document_id = 2;
+  float similarity = 3;
+}
+
+// 查询响应
+message SearchResponse {
+  repeated SearchResult results = 1;
+}
+
+// 服务定义
+service VectorService {
+  rpc InsertText(InsertRequest) returns (InsertResponse);
+  rpc SearchSimilarText(SearchRequest) returns (SearchResponse);
+}
+

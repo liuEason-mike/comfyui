@@ -1,0 +1,6 @@
+numpy
+opencv-python
+Pillow
+grpcio
+grpcio-tools
+grpcio-reflection

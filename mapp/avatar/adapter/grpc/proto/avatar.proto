@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package avatar;
+
+// 头像服务
+service AvatarService {
+  // 头像生成
+  rpc GenerateAvatar (GenerateAvatarRequest) returns (GenerateAvatarResponse);
+  // 换脸
+  rpc ChangeFace (ChangeFaceRequest) returns (ChangeFaceResponse);
+}
+
+// 头像生成-请求消息
+message GenerateAvatarRequest {
+  string text = 1;         // 文本描述
+  int64 seed = 2;          // 随机种子
+  string save_path = 3;    // 保存路径
+}
+
+// 头像生成-响应消息
+message GenerateAvatarResponse {
+    int32 task_id = 1;       // 任务 ID
+    string message = 2;      // 文件名 (即最新图片的名称)
+}
+
+// 换脸-请求消息
+message ChangeFaceRequest {
+    string source_avatar = 1; // 来源头像
+    string input_image = 2;   // 输入图片
+    int32 input_face_index = 3; // 数据图片待替换人脸索引
+    string save_path = 4;    // 保存路径
+}
+
+// 换脸-响应消息
+message ChangeFaceResponse {
+    int32 task_id = 1;       // 任务 ID
+    string message = 2;      // 文件名 (即最新图片的名称)
+}
